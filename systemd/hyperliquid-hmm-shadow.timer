@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily HMM shadow log after the UTC daily close (00:25 UTC, after the plan's 00:10 UTC pass)
+
+[Timer]
+OnCalendar=*-*-* 00:25:00 UTC
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

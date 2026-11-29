@@ -1,0 +1,273 @@
+{
+  "mode": "testnet",
+  "timezone": "Europe/Athens",
+  "_timezone_comment": "IANA timezone for the dashboard, HUD, plan reminders, and Open-Meteo. Change it (for example UTC or America/New_York). The default is only a placeholder.",
+  "profile": "Profile C (Smart Vault Copy + Dip-Long)",
+  "account_address": "",
+  "strategy": "per_coin",
+  "coin_strategies": {
+    "BTC": "smart_vault_dip",
+    "ETH": "smart_vault_dip",
+    "SOL": "smart_vault_dip",
+    "HYPE": "smart_vault_dip",
+    "AAVE": "smart_vault_dip",
+    "ATOM": "smart_vault_dip",
+    "WLD": "smart_vault_dip",
+    "SEI": "smart_vault_dip",
+    "OP": "smart_vault_dip",
+    "XRP": "smart_vault_dip",
+    "AVAX": "smart_vault_dip"
+  },
+  "candle_interval": "1h",
+  "poll_interval_seconds": 60,
+  "allowed_coins": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "HYPE",
+    "AAVE",
+    "ATOM",
+    "WLD",
+    "SEI",
+    "OP",
+    "XRP",
+    "AVAX",
+    "SUI",
+    "ZEC",
+    "NEAR",
+    "ENA",
+    "BNB",
+    "LINK",
+    "DOGE"
+  ],
+  "active_coins": [
+    "BTC",
+    "HYPE",
+    "ETH",
+    "SOL",
+    "ATOM",
+    "WLD",
+    "SEI",
+    "OP",
+    "XRP",
+    "AVAX"
+  ],
+  "paper_initial_equity_usdc": 1000.0,
+  "fee_bps": {
+    "taker": 4.5,
+    "maker": 1.5
+  },
+  "risk_guards": {
+    "exchange_leverage_int": 2,
+    "max_leverage": 1.5,
+    "max_total_leverage": 2.0,
+    "risk_per_trade_pct": 1.5,
+    "max_notional_pct_per_coin": 75.0,
+    "max_daily_drawdown_pct": 5.0,
+    "max_total_drawdown_pct": 15.0,
+    "min_order_notional_usdc": 12.0,
+    "max_adverse_funding_hourly_pct": 0.03,
+    "hype_vol_spike_ratio": 2.2,
+    "max_adverse_basis_bps": 12.0,
+    "breakout_min_vol_ratio": 1.15,
+    "breakout_min_oi_delta_pct": -0.3,
+    "breakout_close_range_frac": 0.4,
+    "btc_impulse_atr_mult": 0.65,
+    "btc_1h_ret_impulse_pct": 1.2,
+    "breadth_bear_threshold_pct": 25.0,
+    "breadth_bull_threshold_pct": 75.0,
+    "base_risk_per_trade_pct": 1.2,
+    "max_risk_per_trade_pct": 2.0,
+    "maker_entry_wait_seconds": 10,
+    "tp1_atr_mult": 1.5,
+    "tp1_close_fraction": 0.75,
+    "tp1_profit_cushion_atr_mult": 0.3,
+    "breakeven_fee_buffer_pct": 0.08,
+    "allow_naked_breakdown_shorts": false,
+    "smart_copy_vault_consensus": true,
+    "cascade_oi_drop_pct": -1.0,
+    "cascade_extreme_funding_hr_pct": 0.004,
+    "cascade_min_vol_ratio": 2.0,
+    "max_opposing_obi_top15": 0.35,
+    "behavioral_squeeze_score_threshold": 48.0,
+    "mr_max_adx_threshold": 35.0,
+    "max_satellite_positions": 1,
+    "satellite_risk_pct": 1.0,
+    "stop_reentry_cooldown_hours": 4
+  },
+  "strategy_params": {
+    "atr_period": 14,
+    "adx_period": 14,
+    "adx_trend_threshold": 25.0,
+    "bb_period": 20,
+    "bb_std": 2.0,
+    "rsi_period": 14,
+    "rsi_oversold": 38.0,
+    "rsi_dip_buy": 46.0,
+    "rsi_overbought": 70.0,
+    "donchian_period": 20,
+    "ema_fast": 20,
+    "ema_slow": 50,
+    "atr_stop_mult": 2.0,
+    "atr_tp_mult": 2.6,
+    "atr_trail_mult": 2.2
+  },
+  "carry": {
+    "_comment": "Delta-neutral carry sleeve: buy spot + short perp 1x isolated, collect funding. Uses only idle capital; main strategy has priority. transfer_mode 'manual' = API agent wallet cannot sign usdClassTransfer -> move USDC Perp->Spot once by hand in app.hyperliquid.xyz.",
+    "enabled": false,
+    "dry_run": false,
+    "coins": [
+      {
+        "perp": "HYPE",
+        "spot_pair": "@107",
+        "spot_token": "HYPE"
+      },
+      {
+        "perp": "BTC",
+        "spot_pair": "@142",
+        "spot_token": "UBTC"
+      }
+    ],
+    "hedge_leverage": 1,
+    "max_sleeve_usd": 150.0,
+    "min_sleeve_notional_usd": 25.0,
+    "reserve_usd": 200.0,
+    "reserve_fraction": 0.5,
+    "min_perp_free_usd": 120.0,
+    "min_order_usd": 11.0,
+    "spot_taker_bps": 7.0,
+    "perp_taker_bps": 4.5,
+    "slippage_pct": 0.5,
+    "open_min_funding_apr_7d": 5.0,
+    "close_min_funding_apr_7d": 3.0,
+    "funding_refresh_minutes": 60,
+    "funding_poll_minutes": 15,
+    "drift_rebalance_pct": 5.0,
+    "price_move_rebalance_pct": 30.0,
+    "reopen_cooldown_minutes": 60,
+    "fail_cooldown_minutes": 120,
+    "main_margin_buffer_pct": 15.0,
+    "max_cycle_seconds_before_open": 30,
+    "transfer_mode": "manual",
+    "return_usdc_to_perp_on_close": true,
+    "spot_cash_buffer_pct": 1.2
+  },
+  "plan": {
+    "_comment": "PLAN_V2. Targets = shares of TOTAL equity (perp + spot + vaults). hlp includes the dip reserve (dip.budget_pct_per_coin x 2). The bot never moves money into/out of vaults or between perp and spot: those are Greek instructions for the user.",
+    "enabled": true,
+    "targets": {
+      "bot": 0.25,
+      "core": 0.25,
+      "hlp": 0.5
+    },
+    "core": {
+      "live": true,
+      "min_order_usd": 11.0,
+      "max_order_usd": 500.0,
+      "max_orders_per_day": 6
+    },
+    "dip": {
+      "dry_run_orders": true,
+      "live_not_before": "2099-01-01",
+      "budget_pct_per_coin": 10.0
+    },
+    "vaults": {
+      "hlp": {
+        "address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+        "name": "HLP",
+        "lockup_days": 4
+      },
+      "growi": {
+        "address": "",
+        "name": "Extra vault",
+        "lockup_days": 1
+      }
+    },
+    "perp": {
+      "free_buffer_pct_of_margin": 50.0,
+      "free_buffer_min_usd": 5.0
+    },
+    "reminders": {
+      "monthly_day": 1,
+      "dca_min_usd": 30,
+      "dca_max_usd": 50
+    },
+    "reviews": {
+      "growi_exit_drawdown_pct": 15.0,
+      "hlp_min_12m_return_pct": 5.0
+    },
+    "webhook": true,
+    "spot_mvrv": {
+      "enabled": true
+    },
+    "bot_min_usd": 100.0,
+    "btc_bucket_usd": 0.0,
+    "closed_sleeves": [],
+    "perp_parked": {
+      "enabled": false,
+      "vault": "hlp",
+      "since": null,
+      "until": null,
+      "min_usd": 5.0,
+      "note": ""
+    }
+  },
+  "weather": {
+    "_comment": "Open-Meteo, used by the TFT weather screen. Set your city name and WGS84 coordinates.",
+    "name": "Your city",
+    "lat": null,
+    "lon": null,
+    "cache_minutes": 30
+  },
+  "tft": {
+    "_comment": "raw XPT2046 touch calibration (x_min,x_max,y_min,y_max); swap_xy/invert for orientation. Calibrate on first boot.",
+    "touch": {
+      "x_min": 200,
+      "x_max": 3900,
+      "y_min": 200,
+      "y_max": 3900,
+      "swap_xy": false,
+      "invert_x": false,
+      "invert_y": false
+    },
+    "idle_home_seconds": 60,
+    "refresh_seconds": 60
+  },
+  "legacy_1h_entries": false,
+  "i3": {
+    "_comment": "I3: daily 20-day breakout (weekly review 2026-11-01, hl-backtest run_report.py 'I3: daily 20d-breakout only (+cd)'). LIVE. Old 1h strategy: no new entries (legacy_1h_entries=false); its open positions keep their on-chain SL/TP and 1h management.",
+    "enabled": true,
+    "coins": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "HYPE",
+      "XRP",
+      "SUI",
+      "ZEC",
+      "NEAR",
+      "ENA",
+      "BNB",
+      "LINK",
+      "DOGE",
+      "AVAX"
+    ],
+    "eval_every_minutes": 15,
+    "fetch_days": 500,
+    "lookback_bars": 220,
+    "donchian_period": 20,
+    "ema_slow": 50,
+    "atr_period": 14,
+    "rsi_period": 14,
+    "rsi_overbought": 70.0,
+    "atr_trail_mult": 2.2,
+    "atr_tp_mult": 2.6,
+    "atr_stop_mult": 2.0,
+    "enable_cascade": true,
+    "max_adverse_funding_hr_pct": 0.03,
+    "base_risk": 1.2,
+    "max_risk": 2.0,
+    "max_open_positions": 2
+  },
+  "extra_deposits": []
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=HMM shadow: remember today's C2 long signals (LOG ONLY)
+
+[Service]
+Type=oneshot
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/hyperliquid-bot
+Nice=15
+IOSchedulingClass=idle
+ExecStart=/usr/bin/python3 /home/pi/hyperliquid-bot/hmm_shadow.py --signals
+TimeoutStartSec=120

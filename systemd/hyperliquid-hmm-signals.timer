@@ -1,0 +1,9 @@
+[Unit]
+Description=Hourly C2 signal capture for the HMM shadow log
+
+[Timer]
+OnCalendar=*-*-* *:50:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

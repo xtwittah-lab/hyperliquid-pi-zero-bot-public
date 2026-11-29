@@ -1,0 +1,4 @@
+hyperliquid-python-sdk==0.24.0
+eth-account==0.13.7
+requests==2.34.2
+python-dotenv==1.2.4

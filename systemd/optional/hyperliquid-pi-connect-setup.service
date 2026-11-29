@@ -1,0 +1,20 @@
+# OPTIONAL. Not installed by default. See systemd/optional/README.md.
+# Enables Raspberry Pi Connect and may emit a remote sign-in URL.
+[Unit]
+Description=Optional Raspberry Pi Connect sign-in helper (not required to trade)
+After=network-online.target dbus.service systemd-logind.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/pi/hyperliquid-bot
+Environment="PYTHONUNBUFFERED=1"
+Environment="PYTHONPATH=/home/pi/hyperliquid-bot/vendor"
+ExecStart=/usr/bin/python3 /home/pi/hyperliquid-bot/pi_connect_onboot.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

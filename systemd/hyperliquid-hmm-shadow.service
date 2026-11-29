@@ -1,0 +1,14 @@
+[Unit]
+Description=HMM K3 shadow log (BTC regime P(bear), LOG ONLY - never touches orders)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/hyperliquid-bot
+Nice=15
+IOSchedulingClass=idle
+Environment="PYTHONUTF8=1"
+ExecStart=/usr/bin/python3 /home/pi/hyperliquid-bot/hmm_shadow.py
+TimeoutStartSec=300

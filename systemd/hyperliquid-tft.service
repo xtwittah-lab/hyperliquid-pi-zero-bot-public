@@ -1,0 +1,17 @@
+[Unit]
+Description=Hyperliquid 24/7 + Weather 3.2 inch TFT HUD (3 Buttons)
+After=network.target hyperliquid-bot.service
+
+[Service]
+Type=simple
+# root: needs /dev/fb* and GPIO for the ILI9341 panel and buttons
+User=root
+WorkingDirectory=/home/pi/hyperliquid-bot
+Environment="PYTHONUNBUFFERED=1"
+Environment="PYTHONUTF8=1"
+ExecStart=/usr/bin/python3 /home/pi/hyperliquid-bot/tft_hud.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

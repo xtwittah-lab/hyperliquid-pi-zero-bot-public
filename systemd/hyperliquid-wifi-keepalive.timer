@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Wi-Fi Power-Save Disable & Keepalive Every 3 Minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=3min
+Unit=hyperliquid-wifi-keepalive.service
+
+[Install]
+WantedBy=timers.target

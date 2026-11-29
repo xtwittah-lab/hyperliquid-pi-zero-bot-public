@@ -1,0 +1,7 @@
+[Unit]
+Description=Disable BCM43438 Wi-Fi Power-Save & Verify Gateway Connectivity
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/sbin/iw dev wlan0 set power_save off
+ExecStart=-/bin/sh -c 'ping -c 1 -W 5 8.8.8.8 >/dev/null 2>&1 || ping -c 1 -W 5 1.1.1.1 >/dev/null 2>&1 || (nmcli networking on && nmcli device up wlan0)'

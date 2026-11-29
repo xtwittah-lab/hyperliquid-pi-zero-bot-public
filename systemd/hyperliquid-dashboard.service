@@ -1,0 +1,21 @@
+[Unit]
+Description=Hyperliquid Live Web Dashboard (loopback only — do not port-forward)
+# Binds to 127.0.0.1:8765. Every route requires DASHBOARD_TOKEN.
+# LAN is an explicit opt-in: change --host to 0.0.0.0. Do not port-forward.
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/hyperliquid-bot
+Environment="PYTHONUNBUFFERED=1"
+Environment="PYTHONUTF8=1"
+Environment="PYTHONPATH=/home/pi/hyperliquid-bot/vendor"
+ExecStart=/usr/bin/python3 /home/pi/hyperliquid-bot/dashboard_server.py --host 127.0.0.1 --port 8765
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

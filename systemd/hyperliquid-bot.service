@@ -1,0 +1,22 @@
+[Unit]
+Description=Hyperliquid 24/7 Trading Bot (Pi Zero W Featherweight Edition)
+After=network-online.target systemd-timesyncd.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/hyperliquid-bot
+Environment="PYTHONUNBUFFERED=1"
+Environment="PYTHONUTF8=1"
+Environment="PYTHONPATH=/home/pi/hyperliquid-bot/vendor"
+ExecStartPre=-/usr/sbin/iw dev wlan0 set power_save off
+ExecStart=/usr/bin/python3 /home/pi/hyperliquid-bot/bot.py --loop
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
